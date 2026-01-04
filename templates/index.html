@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Validasi Nomor MyTelkomsel - DFA Implementation</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="header-content">
+          <div class="logo">
+            <i class="fas fa-phone-alt"></i>
+            <h1>Validasi Nomor MyTelkomsel</h1>
+          </div>
+          <p class="subtitle">
+            Implementasi Finite Automata (DFA) untuk Validasi Nomor Telepon
+          </p>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="input-section card">
+          <h2><i class="fas fa-keyboard"></i> Input Nomor Telepon</h2>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="phoneInput"
+              placeholder="Contoh: 081234567890"
+              maxlength="13"
+              autocomplete="off"
+            />
+            <button id="clearBtn" class="btn-clear" title="Clear">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="input-info">
+            <span class="char-count"
+              ><i class="fas fa-calculator"></i> Panjang:
+              <strong id="charCount">0</strong> digit</span
+            >
+            <span class="format-hint">Format: 0811-0853 + 7-9 digit</span>
+          </div>
+        </section>
+
+        <section
+          class="result-section card"
+          id="resultSection"
+          style="display: none"
+        >
+          <div class="result-header">
+            <h2><i class="fas fa-check-circle"></i> Hasil Validasi</h2>
+            <span class="status-badge" id="statusBadge"></span>
+          </div>
+          <div class="result-content" id="resultContent"></div>
+        </section>
+
+        <section class="visualization-section card">
+          <h2><i class="fas fa-project-diagram"></i> Visualisasi State DFA</h2>
+          <div class="state-diagram">
+            <div class="state-container">
+              <div class="state start-state" data-state="q0">
+                <div class="state-circle">q0</div>
+                <div class="state-label">Start</div>
+              </div>
+              <div class="arrow">→</div>
+              <div class="state" data-state="q1">
+                <div class="state-circle">q1</div>
+                <div class="state-label">Got '0'</div>
+              </div>
+              <div class="arrow">→</div>
+              <div class="state" data-state="q2">
+                <div class="state-circle">q2</div>
+                <div class="state-label">Got '08'</div>
+              </div>
+              <div class="arrow">→</div>
+              <div class="state" data-state="q3">
+                <div class="state-circle">q3</div>
+                <div class="state-label">Prefix</div>
+              </div>
+              <div class="arrow">→</div>
+              <div class="state" data-state="q4">
+                <div class="state-circle">q4</div>
+                <div class="state-label">4 digit</div>
+              </div>
+              <div class="arrow">→</div>
+              <div class="state-group">
+                <div class="state" data-state="q5-q10">
+                  <div class="state-circle">q5-q10</div>
+                  <div class="state-label">Body</div>
+                </div>
+              </div>
+              <div class="arrow">→</div>
+              <div class="state accept-state" data-state="q11-q13">
+                <div class="state-circle double">qF</div>
+                <div class="state-label">Accept</div>
+              </div>
+            </div>
+          </div>
+          <div class="current-state-info" id="currentStateInfo">
+            <i class="fas fa-info-circle"></i> Mulai mengetik untuk melihat
+            transisi state
+          </div>
+        </section>
+
+        <section
+          class="history-section card"
+          id="historySection"
+          style="display: none"
+        >
+          <h2><i class="fas fa-history"></i> History Transisi</h2>
+          <div class="history-content" id="historyContent"></div>
+        </section>
+
+        <section class="tabs-section card">
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="grammar">
+              <i class="fas fa-book"></i> Grammar (BNF)
+            </button>
+            <button class="tab-btn" data-tab="prefixes">
+              <i class="fas fa-list"></i> Valid Prefixes
+            </button>
+            <button class="tab-btn" data-tab="examples">
+              <i class="fas fa-flask"></i> Test Cases
+            </button>
+          </div>
+
+          <div class="tab-content">
+            <div class="tab-pane active" id="grammarTab">
+              <h3>Spesifikasi Formal</h3>
+              <div class="spec-section">
+                <h4><i class="fas fa-font"></i> Alphabet (Σ)</h4>
+                <div class="code-block">Σ = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}</div>
+              </div>
+              <div class="spec-section">
+                <h4><i class="fas fa-code"></i> Grammar (BNF)</h4>
+                <div class="code-block">
+                  &lt;phone&gt; ::= "0" &lt;prefix&gt; &lt;body&gt;<br />
+                  &lt;prefix&gt; ::= "811" | "812" | "813" | "821" | "822" |
+                  "823" | "851" | "852" | "853"<br />
+                  &lt;body&gt; ::= &lt;digit&gt;{7,9}<br />
+                  &lt;digit&gt; ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" |
+                  "7" | "8" | "9"
+                </div>
+              </div>
+              <div class="spec-section">
+                <h4><i class="fas fa-language"></i> Language Definition</h4>
+                <div class="code-block">
+                  L = {w | w adalah string nomor telepon MyTelkomsel yang valid}
+                </div>
+                <ul class="properties-list">
+                  <li>Dimulai dengan "0"</li>
+                  <li>
+                    Diikuti prefix operator valid (0811-0813, 0821-0823,
+                    0851-0853)
+                  </li>
+                  <li>Diikuti 7-9 digit angka</li>
+                  <li>Total panjang: 11-13 digit</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="prefixesTab">
+              <h3>Prefix Valid MyTelkomsel</h3>
+              <div class="prefixes-grid" id="prefixesGrid">
+                <div class="loading">Loading...</div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="examplesTab">
+              <h3>Test Cases</h3>
+              <div class="examples-container">
+                <div class="example-group">
+                  <h4 class="valid-header">
+                    <i class="fas fa-check-circle"></i> Valid Examples
+                  </h4>
+                  <div class="example-item valid" data-phone="081234567890">
+                    <span class="example-number">081234567890</span>
+                    <button class="btn-test">
+                      <i class="fas fa-play"></i> Test
+                    </button>
+                  </div>
+                  <div class="example-item valid" data-phone="082112345678">
+                    <span class="example-number">082112345678</span>
+                    <button class="btn-test">
+                      <i class="fas fa-play"></i> Test
+                    </button>
+                  </div>
+                  <div class="example-item valid" data-phone="085312345678901">
+                    <span class="example-number">085312345678901</span>
+                    <button class="btn-test">
+                      <i class="fas fa-play"></i> Test
+                    </button>
+                  </div>
+                </div>
+                <div class="example-group">
+                  <h4 class="invalid-header">
+                    <i class="fas fa-times-circle"></i> Invalid Examples
+                  </h4>
+                  <div class="example-item invalid" data-phone="081234">
+                    <span class="example-number">081234</span>
+                    <span class="example-reason">(Terlalu pendek)</span>
+                    <button class="btn-test">
+                      <i class="fas fa-play"></i> Test
+                    </button>
+                  </div>
+                  <div class="example-item invalid" data-phone="087123456789">
+                    <span class="example-number">087123456789</span>
+                    <span class="example-reason">(Prefix salah)</span>
+                    <button class="btn-test">
+                      <i class="fas fa-play"></i> Test
+                    </button>
+                  </div>
+                  <div class="example-item invalid" data-phone="81234567890">
+                    <span class="example-number">81234567890</span>
+                    <span class="example-reason">(Tanpa '0')</span>
+                    <button class="btn-test">
+                      <i class="fas fa-play"></i> Test
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>
+          <i class="fas fa-graduation-cap"></i> Implementasi DFA untuk Validasi
+          Nomor Telepon MyTelkomsel
+        </p>
+        <p class="tech-stack">
+          <i class="fas fa-code"></i> Built with Python Flask + Finite Automata
+          Theory
+        </p>
+      </footer>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

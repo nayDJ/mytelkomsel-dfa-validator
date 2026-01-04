@@ -1,0 +1,320 @@
+/* ============================================================
+   GLOBAL STYLES & RESET
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #e2211c;
+  --primary-dark: #b71c1c;
+  --primary-light: #ff5252;
+  --secondary-color: #1976d2;
+  --success-color: #4caf50;
+  --error-color: #f44336;
+  --warning-color: #ff9800;
+  --bg-color: #f5f5f5;
+  --card-bg: #ffffff;
+  --text-primary: #212121;
+  --text-secondary: #757575;
+  --border-color: #e0e0e0;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --transition: all 0.3s ease;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header {
+  background: var(--card-bg);
+  border-radius: 15px;
+  padding: 40px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.logo i {
+  font-size: 40px;
+  color: var(--primary-color);
+}
+
+.header h1 {
+  color: var(--text-primary);
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-top: 10px;
+}
+
+/* ============================================================
+   CARD COMPONENT
+   ============================================================ */
+.card {
+  background: var(--card-bg);
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.card h2 {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card h2 i {
+  color: var(--primary-color);
+}
+
+/* ============================================================
+   INPUT SECTION
+   ============================================================ */
+.input-section {
+  position: relative;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+#phoneInput {
+  width: 100%;
+  padding: 18px 50px 18px 20px;
+  font-size: 1.3rem;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  transition: var(--transition);
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+#phoneInput:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(226, 33, 28, 0.1);
+}
+
+.btn-clear {
+  position: absolute;
+  right: 15px;
+  background: var(--error-color);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.btn-clear:hover {
+  background: var(--primary-dark);
+  transform: rotate(90deg);
+}
+
+.btn-clear.show {
+  display: flex;
+}
+
+.input-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  font-size: 0.95rem;
+}
+
+.char-count {
+  color: var(--text-secondary);
+}
+
+.char-count strong {
+  color: var(--primary-color);
+  font-size: 1.1rem;
+}
+
+.format-hint {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* ============================================================
+   RESULT SECTION
+   ============================================================ */
+.result-section {
+  animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.status-badge {
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-badge.valid {
+  background: #e8f5e9;
+  color: var(--success-color);
+}
+
+.status-badge.invalid {
+  background: #ffebee;
+  color: var(--error-color);
+}
+
+.result-content {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 4px solid var(--primary-color);
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.result-item:last-child {
+  border-bottom: none;
+}
+
+.result-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.result-value {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   STATE VISUALIZATION
+   ============================================================ */
+.visualization-section {
+  overflow-x: auto;
+}
+
+.state-diagram {
+  padding: 20px 0;
+}
+
+.state-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 900px;
+}
+
+.state {
+  text-align: center;
+  transition: var(--transition);
+}
+
+.state-circle {
+  width: 70px;
+  height: 70px;
+  border: 3px solid var(--border-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  background: white;
+  margin: 0 auto 8px;
+  transition: var(--transition);
+}
+
+.state-circle.double {
+  box-shadow: 0 0 0 4px white, 0 0 0 7px var(--border-color);
+}
+
+.state-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.arrow {
+  font-size: 1.5rem;
+  color: var(--border-color);
+  font-weight: 700;
+}
+
+/* State Active Styles */
+.state.active .state-circle {
+  border-color: var(--primary-color);
+  background: var(--primary-light);
+  color: white;
+  transform: scale(1.1);
+}
